@@ -1,0 +1,119 @@
+# ============================
+# AUTH ROUTES
+# ============================
+
+### Register User (Job Seeker or Employer)
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "123456",
+  "role": "jobseeker"
+}
+
+### Login User
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "123456"
+}
+
+# ============================
+# JOB ROUTES
+# ============================
+
+### Create Job (POST) - by Employer
+POST http://localhost:5000/api/jobs
+Content-Type: application/json
+
+{
+  "title": "Software Developer",
+  "description": "Develop web applications",
+  "company": "ABC Ltd",
+  "location": "Remote",
+  "postedBy": "employer_user_id_here"
+}
+
+### Get All Jobs
+GET http://localhost:5000/api/jobs
+
+### Get Single Job by ID
+GET http://localhost:5000/api/jobs/job_id_here
+
+### Update Job by ID
+PUT http://localhost:5000/api/jobs/job_id_here
+Content-Type: application/json
+
+{
+  "title": "Updated Title",
+  "description": "Updated Description"
+}
+
+### Delete Job by ID
+DELETE http://localhost:5000/api/jobs/job_id_here
+
+# ============================
+# APPLICATION ROUTES
+# ============================
+
+### Apply for a Job
+POST http://localhost:5000/api/applications
+Content-Type: application/json
+
+{
+  "jobId": "job_id_here",
+  "applicantId": "user_id_here",
+  "resume": "resume_link_here"
+}
+
+### Get All Applications for a Job
+GET http://localhost:5000/api/applications/job/job_id_here
+
+### Get All Applications by User
+GET http://localhost:5000/api/applications/user/user_id_here
+
+### Update Application Status
+PUT http://localhost:5000/api/applications/application_id_here
+Content-Type: application/json
+
+{
+  "status": "shortlisted"
+}
+### Register Employer
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Alice Employer",
+  "email": "alice@company.com",
+  "password": "123456",
+  "role": "employer"
+}
+
+### Register Job Seeker
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+{
+  "name": "Bob Seeker",
+  "email": "bob@gmail.com",
+  "password": "123456",
+  "role": "jobseeker"
+}
+
+### Create Job
+
+POST http://localhost:5000/api/jobs
+Content-Type: application/json
+
+{
+  "title": "Frontend Developer",
+  "description": "Build React applications",
+  "company": "TechCorp",
+  "location": "Remote",
+  "postedBy": "68c30d658e214018c9d00bbf"
+}
+
